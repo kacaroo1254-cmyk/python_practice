@@ -11,7 +11,7 @@ photo_names = sorted(name for name in os.listdir(PHOTO_DIR)
                      if name.lower().endswith((".jpg", ".jpeg", ".png")))
 if not photo_names:
     raise FileNotFoundError("test_images 폴더에 JPG, JPEG, PNG 사진이 없습니다.")
-models = [("base", YOLO("yolo26n.pt")), ("mine", YOLO("best.pt"))]
+models = [("base", YOLO("my_cat_best.pt")), ("mine", YOLO("my_cat_best.pt"))]
 run_number = 1
 while os.path.exists(os.path.join("results", f"run_{run_number:02d}")):
     run_number += 1
