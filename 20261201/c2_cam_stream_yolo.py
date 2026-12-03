@@ -3,7 +3,7 @@ from ultralytics import YOLO
 
 URL = "http://192.168.1.115/stream"
 
-model = YOLO("my_cat_best.pt")
+model = YOLO("yolo26n-pose.pt")
 cap = cv2.VideoCapture(URL)
 
 while True:
