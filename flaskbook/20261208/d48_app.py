@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from d48_analyzer import analyze
 
 
@@ -12,9 +12,31 @@ def home():
 def about():
     return render_template("about.html", title="이 페이지는 무엇인가")
 
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    message = None
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+        password_confirm = request.form.get("password_confirm", "")
+
+        if not name or not email or not password or not password_confirm:
+            message = "모든 항목을 입력해 주세요."
+        elif password != password_confirm:
+            message = "비밀번호가 서로 일치하지 않습니다."
+        elif len(password) < 8:
+            message = "비밀번호는 8자 이상 입력해 주세요."
+        else:
+            message = "입력이 확인됐습니다. 실제 계정 생성 기능은 아직 연결되지 않았습니다."
+
+    return render_template("signup.html", title="회원가입", message=message)
+
 @app.route("/result")
 def result():
     data = analyze()
     return render_template("result.html", title="판독결과", data=data)
 
-app.run(debug=True, port=5050)
+if __name__ == "__main__":
+    app.run(debug=True, port=5050)
