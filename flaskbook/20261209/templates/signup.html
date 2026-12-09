@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p>회원가입 화면 예시입니다. 현재 입력 정보는 계정으로 저장되지 않습니다.</p>
+
+    {% if message %}
+    <p role="status">{{ message }}</p>
+    {% endif %}
+
+    <form action="/signup" method="post">
+        <p>
+            <label for="name">이름</label><br>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+        </p>
+        <p>
+            <label for="email">이메일</label><br>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+        </p>
+        <p>
+            <label for="password">비밀번호 (8자 이상)</label><br>
+            <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+        </p>
+        <p>
+            <label for="password_confirm">비밀번호 확인</label><br>
+            <input id="password_confirm" name="password_confirm" type="password" minlength="8" autocomplete="new-password" required>
+        </p>
+        <button type="submit">입력 확인</button>
+    </form>
+
+    <p><a href="/">처음으로</a></p>
+</body>
+</html>
