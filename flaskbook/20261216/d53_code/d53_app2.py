@@ -1,6 +1,6 @@
-# d53_app2.py : 방송처럼 보내기
-# d53_app.py 는 접속할 때마다 영상을 처음부터 따로 틀었다.
-# d53_app2.py 는 영상을 한 곳에서만 읽어 모든 접속자에게 같은 장면을 보낸다.
+# d54_app2.py : 방송처럼 보내기
+# d54_app.py 는 접속할 때마다 영상을 처음부터 따로 틀었다.
+# d54_app2.py 는 영상을 한 곳에서만 읽어 모든 접속자에게 같은 장면을 보낸다.
 import threading
 import time
 from pathlib import Path

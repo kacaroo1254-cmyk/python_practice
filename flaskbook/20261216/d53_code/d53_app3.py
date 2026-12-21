@@ -1,6 +1,6 @@
-# d53_app3.py : 방송처럼 보내기 + 접속자마다 스레드를 만들지 않기
-# d53_app2.py 는 접속자마다 서버 스레드가 하나씩 붙었다.
-# d53_app3.py 는 gevent 로 스레드 하나가 여러 접속을 번갈아 처리한다.
+# d54_app3.py : 방송처럼 보내기 + 접속자마다 스레드를 만들지 않기
+# d54_app2.py 는 접속자마다 서버 스레드가 하나씩 붙었다.
+# d54_app3.py 는 gevent 로 스레드 하나가 여러 접속을 번갈아 처리한다.
 # 처음 한 번만 설치한다:  pip install gevent
 from gevent import monkey
 
