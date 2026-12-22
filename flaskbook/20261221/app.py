@@ -1,13 +1,12 @@
 import ipaddress
 import threading
 import time
-from calendar import error
 
 from pathlib import Path
 
 import cv2
 from flask import Flask, Response, jsonify, render_template, request
-from matplotlib.animation import writers
+
 
 app = Flask(__name__)
 
@@ -58,7 +57,7 @@ def read_cameras(hub, url, name) -> None:
                     RECORD_DIR.mkdir(exist_ok=True)
                     file_name = name + "_" + time.strftime("%H%M%S") + ".mp4"
                     height, width = frame.shape[:2]
-                    writer = cv2.VideoWriter(str(RECORD_DIR / file_name), cv2.VideoWriter_fourcc("mp4v"), RECORD_FPS, (width, height))
+                    writer = cv2.VideoWriter(str(RECORD_DIR / file_name), cv2.VideoWriter_fourcc(*"mp4v"), RECORD_FPS, (width, height))
                     hub["record_file"] = file_name
                     next_time = time.time()
                 now = time.time()
